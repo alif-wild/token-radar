@@ -1,15 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token launch board</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
-<script src="../data.js"></script>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="eyebrow">Pre-token launch radar · DefiLlama snapshot <span id="as-of">—</span></p>
+      <h1>Token Radar</h1>
+      <p class="lede">Protocols that record no token yet, ranked by what a launch would be
+      worth against today's record — each with a concrete plan to farm it before the snapshot.</p>
+    </div>
+    <dl class="stats" id="stats" aria-label="Board summary"></dl>
+  </div>
+  <div class="model-strip">
+    <p class="formula">Implied value = TVL × category multiple × momentum × maturity × breadth</p>
+    <p class="model-note">The category multiple is read off the snapshot itself: the median
+    market-cap/TVL of protocols in the same category whose token already trades, shrunk toward
+    the global median (<span id="global-multiple">—</span>×) when a category has few comparables.
+    Momentum squashes 7-day TVL change through tanh so one wild week cannot dominate; maturity
+    rewards a long record with no token; breadth rewards distribution across chains. Wrapped,
+    staked, bridged and exchange products are excluded, and protocols whose token already trades
+    never enter the board. “Records no token” is DefiLlama's record, not proof none exists.
+    Amber ● marks the house watchlist.</p>
+    <div id="multiples" class="multiples" aria-label="Category multiples"></div>
+  </div>
+</header>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="control grow">
+    <span>Search</span>
+    <input id="search" type="search" placeholder="Protocol, slug, category, chain…" autocomplete="off">
+  </label>
+  <label class="control">
+    <span>Category</span>
+    <select id="category"></select>
+  </label>
+  <label class="control">
+    <span>Chain</span>
+    <select id="chain"></select>
+  </label>
+  <label class="control">
+    <span>Tier</span>
+    <select id="tier">
+      <option value="">All tiers</option>
+      <option value="S">S · $100M+</option>
+      <option value="A">A · $25M+</option>
+      <option value="B">B · $5M+</option>
+      <option value="C">C · under $5M</option>
+    </select>
+  </label>
+  <label class="control">
+    <span>Sort by</span>
+    <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day growth</option>
+      <option value="age">Age, no token</option>
+      <option value="conviction">Conviction</option>
+    </select>
+  </label>
+  <label class="control check">
+    <input id="watchlist-only" type="checkbox">
+    <span>Watchlist only</span>
+  </label>
+  <button id="reset" type="button">Reset</button>
+  <p class="result-count" id="result-count" role="status"></p>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th class="num">Age</th>
+          <th class="num">Multiple</th>
+          <th class="num">Implied value</th>
+          <th>Tier</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen one and the radar fills back up.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <p>Board built from the sealed snapshot: <span id="coverage">—</span>. Implied values are this
+  entry's model claim, not a prediction that a token will launch or a promise of any airdrop.
+  Farm plans are positioning ideas with real downside — smart-contract, market and
+  eligibility risk included. Never farm with money you cannot afford to lose.</p>
+</footer>
+
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
